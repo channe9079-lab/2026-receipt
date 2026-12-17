@@ -355,7 +355,7 @@
     for (var i = 0; i < (count || 56); i++) {
       h = (Math.imul(h, 1103515245) + 12345) >>> 0;
       var w = 1 + (h % 3);
-      var m = 1 + ((h >> 5) % 2);
+      var m = 1 + ((h >>> 5) % 2);
       out += '<i style="width:' + w + 'px;margin-right:' + m + 'px"></i>';
     }
     return out;
@@ -872,8 +872,8 @@
       var bx = L, bh = F(104), seed = hash32(t.id + name), h2 = seed;
       for (var b = 0; b < 260 && bx < R - F(5); b++) {
         h2 = (Math.imul(h2, 1103515245) + 12345) >>> 0;
-        var w = F(2) + (h2 % F(4));
-        var gap = F(2) + ((h2 >> 5) % F(3));
+        var w = F(2) + (h2 % 4);
+        var gap = F(2) + ((h2 >>> 5) % F(3));
         ctx.fillStyle = '#12120E';
         ctx.fillRect(bx, y, w, bh);
         bx += w + gap;
