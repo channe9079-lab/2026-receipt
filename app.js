@@ -698,10 +698,10 @@
     /* --- type --- */
     if (!dry) {
       ctx.textAlign = 'center';
-      ctx.font = '600 ' + F(46) + 'px ' + C_EMOJI;
+      ctx.font = '600 ' + F(54) + 'px ' + C_EMOJI;
       ctx.fillText(t.emoji, CX, y);
     }
-    y += F(50);
+    y += F(56);
 
     ctx.font = '900 ' + F(52) + 'px ' + C_SANS;
     var nameLines = wrapLines(ctx, t.name, CW);
@@ -743,7 +743,7 @@
     txt('2026 떡상 확률', '700 ' + F(21) + 'px ' + C_MONO, '#8B8677', 'left');
     var prob = probOf(t, name);
     if (!dry) ctx.letterSpacing = '0px';
-    txt(prob.toFixed(1), '700 ' + F(56) + 'px ' + C_MONO, '#12120E', 'right', R - F(34));
+    txt(prob.toFixed(1), '700 ' + F(56) + 'px ' + C_MONO, '#12120E', 'right', R - F(26));
     txt('%', '700 ' + F(24) + 'px ' + C_MONO, '#6E6A5C', 'right', R);
     y += F(18);
 
@@ -869,15 +869,14 @@
 
     /* --- barcode --- */
     if (!dry) {
-      var bx = L, bh = F(96), seed = hash32(t.id + name), h2 = seed;
-      var barcodeW = 0;
-      for (var b = 0; b < 76 && bx < R - F(6); b++) {
+      var bx = L, bh = F(104), seed = hash32(t.id + name), h2 = seed;
+      for (var b = 0; b < 260 && bx < R - F(5); b++) {
         h2 = (Math.imul(h2, 1103515245) + 12345) >>> 0;
         var w = F(2) + (h2 % F(4));
         var gap = F(2) + ((h2 >> 5) % F(3));
         ctx.fillStyle = '#12120E';
         ctx.fillRect(bx, y, w, bh);
-        bx += w + gap; barcodeW = bx;
+        bx += w + gap;
       }
       ctx.font = '400 ' + F(19) + 'px ' + C_MONO;
       ctx.fillStyle = '#5E5A4D';
@@ -886,7 +885,7 @@
       ctx.fillText(serialOf(t, name).replace(/-/g, '  '), CX, y + bh + F(30));
       ctx.letterSpacing = '0px';
     }
-    y += F(96) + F(52);
+    y += F(104) + F(52);
 
     /* --- footer --- */
     if (!dry) { ctx.strokeStyle = 'rgba(18,18,14,.14)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(R, y); ctx.stroke(); }
