@@ -484,6 +484,13 @@ button{font-family:inherit}
   color:rgba(248,244,234,.26);word-break:keep-all;
 }
 
+.foot{
+  margin:26px 0 0;padding-top:18px;
+  border-top:1px solid rgba(248,244,234,.06);
+  text-align:center;font-size:.62rem;line-height:1.6;
+  color:rgba(248,244,234,.22);word-break:keep-all;
+}
+
 /* ---------- toast ---------- */
 .toast{
   position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
@@ -524,11 +531,14 @@ button{font-family:inherit}
   .stage{
     display:grid;
     grid-template-columns:minmax(0,1fr) minmax(360px,456px);
+    grid-template-rows:1fr auto;
     align-items:center;
     gap:clamp(40px,5vw,88px);
     min-height:100vh;min-height:100dvh;
     padding:60px 48px;
+    row-gap:0;
   }
+  .foot{grid-column:1/-1;margin:20px 0 0}
   .mobile-head{display:none}
   .app-col{max-width:none;margin:0}
   .brand-col{display:block;max-width:560px}
