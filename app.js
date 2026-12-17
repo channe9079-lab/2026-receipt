@@ -480,7 +480,7 @@
     var items = t.items.map(function (it) {
       return '<div class="r-item"><span class="r-item__n">' + esc(it.n) + '</span>' +
         '<span class="r-item__q">' + esc(it.q) + '</span>' +
-        '<span class="r-item__a">' + num(it.a) + '</span></div>';
+        '<span class="r-item__a">' + (it.a === 0 ? '무료' : num(it.a)) + '</span></div>';
     }).join('');
     var kws = t.keywords.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('');
     var no = serialOf(t, name);
@@ -783,7 +783,7 @@
       y += F(14);
       txt(it.n, '400 ' + F(23) + 'px ' + C_SANS, '#2C2A24', 'left');
       txt(it.q, '400 ' + F(21) + 'px ' + C_MONO, '#7C7768', 'right', R - F(150));
-      txt(num(it.a), '400 ' + F(23) + 'px ' + C_MONO, '#2C2A24', 'right', R);
+      txt(it.a === 0 ? '무료' : num(it.a), '400 ' + F(23) + 'px ' + C_MONO, '#2C2A24', 'right', R);
       y += F(10);
       if (!dry) dashedLine(ctx, L, R, y, 3, 4);
       y += F(12);
