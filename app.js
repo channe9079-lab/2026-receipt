@@ -1064,7 +1064,10 @@
      ============================================================ */
   function boot() {
     /* 카운터 */
-    animateCount($('brandCount'), issuedCount());
+    var total = issuedCount();
+    animateCount($('brandCount'), total);
+    var mc = $('mobileCount');
+    if (mc) animateCount(mc, total);
 
     /* 시작 화면 바코드 */
     var sb = document.querySelector('.barcode--starter');

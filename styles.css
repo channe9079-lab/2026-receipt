@@ -186,6 +186,12 @@ button{font-family:inherit}
 .start-form__mini{
   font-size:.7rem;color:rgba(248,244,234,.3);text-align:center;margin:14px 0 0;letter-spacing:.01em;
 }
+.start-note{
+  display:none;align-items:center;justify-content:center;gap:7px;
+  margin:14px 0 0;font-size:.7rem;color:rgba(248,244,234,.38);letter-spacing:.01em;
+}
+.start-note i{width:5px;height:5px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px rgba(216,255,62,.8)}
+.start-note b{color:rgba(248,244,234,.8);font-weight:800;font-family:var(--mono);font-size:.76rem;letter-spacing:0}
 
 /* ---------- buttons ---------- */
 .btn{
@@ -583,6 +589,7 @@ button{font-family:inherit}
     display:flex;flex-direction:column;justify-content:center;
     min-height:calc(100dvh - 150px);
   }
+  .start-note{display:flex}
 }
 
 @media (prefers-reduced-motion:reduce){
