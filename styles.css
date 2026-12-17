@@ -548,13 +548,13 @@ button{font-family:inherit}
   .brand__name em{font-style:normal;font-weight:500;font-size:.6rem;letter-spacing:.14em;color:rgba(248,244,234,.3);margin-left:10px}
 
   .brand__title{
-    margin:26px 0 0;font-size:clamp(2.9rem,4.4vw,4.1rem);line-height:.99;
+    margin:26px 0 0;font-size:clamp(2.9rem,4.4vw,4.1rem);line-height:1.04;
     letter-spacing:-.055em;font-weight:900;color:var(--paper);
   }
   .brand__title .hl{
-    display:inline-block;padding:0 .12em .04em;margin:0 -.02em;
-    background:var(--lime);color:#10120A;border-radius:9px;
-    transform:rotate(-1.4deg);
+    display:inline-block;padding:0 .2em .05em .14em;margin:0;
+    background:var(--lime);color:#10120A;border-radius:10px;
+    letter-spacing:-.02em;transform:rotate(-1.4deg);
   }
   .brand__sub{margin:24px 0 0;font-size:.92rem;line-height:1.78;color:rgba(248,244,234,.55);word-break:keep-all}
   .brand__meta{margin-top:36px;padding-top:22px;border-top:1px solid rgba(248,244,234,.1)}
