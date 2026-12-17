@@ -347,7 +347,7 @@ button{font-family:inherit}
 .r-brand{font-family:var(--mono);font-size:.58rem;letter-spacing:.28em;color:#7A7566;padding-top:3px}
 .r-stamp{
   flex:0 0 auto;transform:rotate(-7deg);
-  border:2px solid rgba(226,58,34,.62);color:rgba(226,58,34,.82);
+  border:2px solid rgba(226,58,34,.72);color:rgba(226,58,34,.92);
   border-radius:5px;padding:3px 7px;margin-top:-2px;
   font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.08em;
   line-height:1.1;text-align:center;
@@ -561,6 +561,12 @@ button{font-family:inherit}
   .stage{align-items:start;padding-top:36px;padding-bottom:36px}
   .brand__title{font-size:clamp(2.4rem,3.6vw,3.2rem)}
   .brand__meta{margin-top:24px}
+}
+
+/* 결과 화면: 긴 영수증을 스크롤하는 동안 브랜드 컬럼 고정 */
+@media (min-width:980px){
+  body[data-screen="result"] .stage{align-items:start;padding-top:44px}
+  body[data-screen="result"] .brand-col{position:sticky;top:60px}
 }
 
 /* narrow phones */

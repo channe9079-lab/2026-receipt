@@ -292,7 +292,9 @@
   function serialOf(t, name) {
     var h = hash32(t.id + '#' + (name || ''));
     var d = new Date();
-    return pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + (1000 + (h % 9000)) + '-' + pad2(10 + (h >> 7) % 90);
+    var mid = 1000 + (h % 9000);
+    var tail = 10 + ((h >>> 7) % 90);
+    return pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + mid + '-' + tail;
   }
 
   var toastTimer = null;
